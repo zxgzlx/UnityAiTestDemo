@@ -1,0 +1,43 @@
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Ll]ocal/
+[Ll]ogs/
+
+# Visual Studio cache directory
+.idea/
+.vs/
+
+# User-specific files
+*.user
+*.userprefs
+*.pidb
+*.booproj
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]uild/
+bld/
+[Bb]in/
+[Oo]bj/
+
+# Unity specific
+/[Aa]ssets/External/
+[Ll]ocal/[Ll]ocalState
+/ProjectSettings/Assets/Adam/Adam_Characters/Characters/AnimationControllers/
+
+# Visual Studio code generator
+.vscode/
+
+#OS generated
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

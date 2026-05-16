@@ -7,7 +7,7 @@ namespace TestDemo.Demo2DAI
     public sealed class ProceduralLevelGenerator2D : MonoBehaviour
     {
         private const int Seed = 20260516;
-        private const int ChunkWidth = 20;
+        private const int ChunkWidth = 18;
         private const float CleanupDistance = 34f;
 
         private readonly List<GameObject> spawnedObjects = new();
@@ -19,6 +19,7 @@ namespace TestDemo.Demo2DAI
         private int platformLayer;
         private int nextChunkIndex;
         private float lastPlatformEndX;
+        private int lastPlatformY = 0;
 
         public void Initialize(
             Transform playerTransform,
@@ -38,6 +39,7 @@ namespace TestDemo.Demo2DAI
             CreatePlatform(-5, 0, 25, false);
             CreateCoinLine(4, 2, 5);
             lastPlatformEndX = 20f;
+            lastPlatformY = 0;
 
             for (var i = 0; i < 5; i++)
             {
@@ -62,18 +64,28 @@ namespace TestDemo.Demo2DAI
 
         private void GenerateNextChunk()
         {
-            var chunkStart = nextChunkIndex * ChunkWidth;
-            var mainStart = Mathf.RoundToInt(lastPlatformEndX);
-            if (mainStart < chunkStart)
+            var chunkStartX = nextChunkIndex * ChunkWidth;
+            var chunkEndX = chunkStartX + ChunkWidth;
+
+            while (lastPlatformEndX < chunkEndX)
             {
-                mainStart = chunkStart;
+                int yDiff = RandomRange(-2, 3); // Height diff: -2 to +2
+                
+                // Add constraint to ensure the jump is solvable:
+                // If the next platform is higher, the max horizontal gap must be smaller.
+                int maxGap = Mathf.Clamp(4 - yDiff, 1, 5); 
+                int gap = RandomRange(1, maxGap + 1);
+                
+                int nextStartX = Mathf.RoundToInt(lastPlatformEndX) + gap;
+                int nextY = Mathf.Clamp(lastPlatformY + yDiff, -3, 5); // Avoid going too high or too low
+                int nextWidth = RandomRange(4, 10); // 4 to 9 width
+
+                CreatePlatform(nextStartX, nextY, nextWidth, true);
+
+                lastPlatformEndX = nextStartX + nextWidth;
+                lastPlatformY = nextY;
             }
 
-            var mainWidth = Mathf.Max(ChunkWidth, chunkStart + ChunkWidth - mainStart);
-            var mainY = 0;
-            CreatePlatform(mainStart, mainY, mainWidth, true);
-
-            lastPlatformEndX = chunkStart + ChunkWidth;
             nextChunkIndex++;
         }
 
@@ -82,7 +94,11 @@ namespace TestDemo.Demo2DAI
             var platformRoot = new GameObject("Platform " + startX);
             platformRoot.transform.SetParent(transform, false);
             platformRoot.transform.position = new Vector3(startX + (width - 1) * 0.5f, y, 0f);
+            platformRoot.layer = platformLayer;
             spawnedObjects.Add(platformRoot);
+
+            var collider = platformRoot.AddComponent<BoxCollider2D>();
+            collider.size = new Vector2(width, 1f);
 
             for (var column = 0; column < width; column++)
             {
@@ -118,9 +134,6 @@ namespace TestDemo.Demo2DAI
             var renderer = tile.AddComponent<SpriteRenderer>();
             renderer.sprite = sprite;
             renderer.sortingOrder = 0;
-
-            var collider = tile.AddComponent<BoxCollider2D>();
-            collider.size = Vector2.one;
         }
 
         private void CreateCoinLine(int startX, int y, int width)

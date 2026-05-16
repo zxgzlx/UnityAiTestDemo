@@ -141,6 +141,21 @@ namespace TestDemo.Demo2DAI
                 velocity.y += Physics2D.gravity.y * (FallGravityMultiplier - 1f) * Time.fixedDeltaTime;
             }
 
+            if (Camera.main != null)
+            {
+                var leftEdge = Camera.main.ViewportToWorldPoint(Vector3.zero).x + 0.5f;
+                var pos = body.position;
+                if (pos.x < leftEdge)
+                {
+                    pos.x = leftEdge;
+                    if (velocity.x < 0f)
+                    {
+                        velocity.x = 0f;
+                    }
+                    body.position = pos;
+                }
+            }
+
             body.linearVelocity = velocity;
         }
 

@@ -73,7 +73,8 @@ namespace TestDemo.Demo2DAI
                 trail[i] = rect;
             }
 
-            flyRoot.AddComponent<CoinFlyToHud2D>().Initialize(flyRect, trail, startPoint, coinTarget.anchoredPosition, () =>
+            var endPoint = (Vector2)canvasRect.InverseTransformPoint(coinTarget.position);
+            flyRoot.AddComponent<CoinFlyToHud2D>().Initialize(flyRect, trail, startPoint, endPoint, () =>
             {
                 for (var i = 0; i < trail.Length; i++)
                 {

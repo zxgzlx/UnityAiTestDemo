@@ -1,4 +1,3 @@
-using TestDemo.Common;
 using UnityEngine;
 
 namespace TestDemo.Demo2DAI
@@ -7,7 +6,7 @@ namespace TestDemo.Demo2DAI
     {
         private void Awake()
         {
-            DemoSceneUi.Build("Demo2DAI", new Color(0.17f, 0.12f, 0.2f, 1f));
+            gameObject.AddComponent<Demo2DAIGameBootstrap>();
         }
     }
 }

@@ -4,6 +4,7 @@
 [Ll]ogs/
 [Ll]ocal/
 [Ll]ogs/
+[Uu]ser[Ss]ettings/
 
 # Visual Studio cache directory
 .idea/
@@ -32,6 +33,9 @@ bld/
 
 # Visual Studio code generator
 .vscode/
+*.csproj
+*.sln
+*.stackdump
 
 #OS generated
 .DS_Store
